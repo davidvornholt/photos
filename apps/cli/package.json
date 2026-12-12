@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@effect/platform-bun": "4.2.0",
-    "effect": "4.2.0"
+    "effect": "4.2.1"
   },
   "devDependencies": {
     "@davidvornholt/typescript-config": "workspace:*",
