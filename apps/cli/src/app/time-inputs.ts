@@ -140,7 +140,6 @@ export const parseTime = (flag: string, value: string, bound: Bound) =>
 export const parseTakenAt = (flag: string, value: string) =>
   Effect.map(readTime(flag, value, 'start'), DateTime.formatIsoOffset);
 
-/** Parses an optional time flag. */
 export const optionalTime = (
   flag: string,
   value: Option.Option<string>,
