@@ -92,7 +92,6 @@ const success = 2;
 const redirection = 3;
 const clientError = 4;
 
-/** Whether Immich answered with a 2xx status. */
 const succeeded = (response: HttpClientResponse.HttpClientResponse) =>
   statusClass(response.status) === success;
 
