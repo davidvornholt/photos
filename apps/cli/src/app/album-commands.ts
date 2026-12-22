@@ -7,9 +7,11 @@ import {
   matchesName,
   summarizeAlbum,
 } from '../features/albums/albums.ts';
-import { AssetPageSchema } from '../features/assets/assets.ts';
-import { maxPage, searchAssets } from '../features/assets/library.ts';
-import { searchRequest } from '../features/assets/search.ts';
+import {
+  matchingAssetIds,
+  maxPage,
+  searchAssets,
+} from '../features/assets/library.ts';
 import { BulkResultSchema, splitResults } from '../shared/bulk.ts';
 import { requestJson, requestNothing } from '../shared/immich.ts';
 import { share, unshare } from './album-share-commands.ts';
@@ -218,22 +220,6 @@ const remove = Command.make(
   ),
 );
 
-/** Every asset id in an album, page by page. */
-const albumAssetIds = (albumId: string) =>
-  Effect.gen(function* () {
-    const ids: Array<string> = [];
-    let cursor: string | undefined;
-    do {
-      const { assets } = yield* requestJson(
-        searchRequest({ albumId, limit: maxPage, cursor }),
-        AssetPageSchema,
-      );
-      ids.push(...assets.items.map(({ id }) => id));
-      cursor = assets.nextCursor ?? undefined;
-    } while (cursor !== undefined);
-    return ids;
-  });
-
 const deleteAlbum = Command.make(
   'delete',
   { id: idArgument('album', 'Album id') },
@@ -241,7 +227,7 @@ const deleteAlbum = Command.make(
     runImmich(validId(id), (valid) =>
       Effect.gen(function* () {
         const album = yield* getAlbum(valid);
-        const assetIds = yield* albumAssetIds(valid);
+        const assetIds = yield* matchingAssetIds({ albumId: valid });
         yield* requestNothing({ method: 'DELETE', path: `/albums/${valid}` });
         return {
           deleted: summarizeAlbum(album),
