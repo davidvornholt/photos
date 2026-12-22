@@ -1,8 +1,5 @@
 import { Effect } from 'effect';
 import { requestJson } from '../../shared/immich.ts';
-import { AssetPageSchema } from '../assets/assets.ts';
-import { maxPage } from '../assets/library.ts';
-import { searchRequest } from '../assets/search.ts';
 import { PersonSchema, StatisticsSchema, summarizePerson } from './people.ts';
 
 export const getPerson = (id: string) =>
@@ -25,19 +22,3 @@ export const personWithCount = (id: string) =>
       assetCount: statistics.assets,
     })),
   );
-
-/** Every photo in the library that shows a person, page by page. */
-export const personAssetIds = (personId: string) =>
-  Effect.gen(function* () {
-    const ids: Array<string> = [];
-    let cursor: string | undefined;
-    do {
-      const { assets } = yield* requestJson(
-        searchRequest({ personIds: [personId], limit: maxPage, cursor }),
-        AssetPageSchema,
-      );
-      ids.push(...assets.items.map(({ id }) => id));
-      cursor = assets.nextCursor ?? undefined;
-    } while (cursor !== undefined);
-    return ids;
-  });

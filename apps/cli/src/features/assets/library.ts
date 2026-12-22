@@ -88,6 +88,24 @@ export const searchAssets = (query: AssetQuery) =>
     })),
   );
 
+/** The ids of every asset a search finds, page by page. */
+export const matchingAssetIds = (
+  query: Omit<AssetQuery, 'query' | 'limit' | 'cursor'>,
+) =>
+  Effect.gen(function* () {
+    const ids: Array<string> = [];
+    let cursor: string | undefined;
+    do {
+      const { assets } = yield* requestJson(
+        searchRequest({ ...query, limit: maxPage, cursor }),
+        AssetPageSchema,
+      );
+      ids.push(...assets.items.map(({ id }) => id));
+      cursor = assets.nextCursor ?? undefined;
+    } while (cursor !== undefined);
+    return ids;
+  });
+
 /**
  * Refuses what a person browsing the library never sees: the video half of a
  * live photo, which belongs to its still, and locked photos.

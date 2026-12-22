@@ -1,12 +1,8 @@
 import { Effect, Option } from 'effect';
 import { Command, Flag } from 'effect/cli';
 import { saveFace } from '../features/assets/files.ts';
-import { maxPage } from '../features/assets/library.ts';
-import {
-  getPerson,
-  personAssetIds,
-  personWithCount,
-} from '../features/people/library.ts';
+import { matchingAssetIds, maxPage } from '../features/assets/library.ts';
+import { getPerson, personWithCount } from '../features/people/library.ts';
 import {
   nameOf,
   PeoplePageSchema,
@@ -332,7 +328,10 @@ const deletePeople = Command.make(
         const people = yield* Effect.forEach(
           valid,
           (personId) =>
-            Effect.all([getPerson(personId), personAssetIds(personId)]).pipe(
+            Effect.all([
+              getPerson(personId),
+              matchingAssetIds({ personIds: [personId] }),
+            ]).pipe(
               Effect.map(([person, assetIds]) => ({
                 ...summarizePerson(person),
                 assetIds,
