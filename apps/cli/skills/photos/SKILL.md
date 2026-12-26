@@ -24,7 +24,7 @@ Run `photos --help` for the commands and `photos <command> --help` for their opt
 ## Changing and tidying
 
 - Change the library only when the user asks.
-- Name an album in English after the place or event it shows, as precisely as needed, such as "Mainau Island" or "Sonia and Tom's wedding". Leave out the date and the country, because Immich shows when the photos were taken and its map shows where. A proper name without a common English form stays as it is, such as "Wilhelma".
+- Name an album in English after the place or event it shows, as precisely as needed, such as "Mainau Island" or "Anna and Paul's wedding". Leave out the date and the country, because Immich shows when the photos were taken and its map shows where. A proper name without a common English form stays as it is, such as "Wilhelma".
 - Before you stack photos, check with `preview` that they belong together. Pass `--saved` to a memory the user wants to keep, or Immich deletes it after 30 days.
 - Upload only files the user names. After `photos copy-info` gives a better copy what belonged to the photo it replaces, propose the old one for the trash.
 - photos can't delete photos for good or empty the trash, and you must not do either another way, such as through the API, the web app, or the server.
