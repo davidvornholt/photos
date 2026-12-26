@@ -63,7 +63,6 @@ export const AssetPageSchema = Schema.Struct({
     nextCursor: nullable(Schema.String),
   }),
 });
-export type AssetPage = typeof AssetPageSchema.Type;
 
 /** How many photos a bulk change touched. */
 export const CountSchema = Schema.Struct({ count: Schema.Number });
@@ -134,7 +133,6 @@ export const summarize = (asset: Asset) => ({
   description: text(asset.exifInfo?.description),
   duplicateId: asset.duplicateId ?? null,
 });
-export type AssetSummary = ReturnType<typeof summarize>;
 
 /** Everything photos tells about one photo. */
 export const describeAsset = (

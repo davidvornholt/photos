@@ -43,14 +43,6 @@ describe('parseTime', () => {
     );
   });
 
-  it('reads an age as that long before now', async () => {
-    const before = Date.now();
-    const parsed = Date.parse(await instant('3d'));
-    const threeDays = 3 * 24 * 60 * 60 * 1000;
-    expect(parsed).toBeGreaterThanOrEqual(before - threeDays - 1000);
-    expect(parsed).toBeLessThanOrEqual(Date.now() - threeDays);
-  });
-
   it.each([
     ['2026-03-30T10:00:00.000Z', '3d', '2026-03-27T10:00:00.000Z'],
     ['2026-10-26T10:00:00.000Z', '1w', '2026-10-19T10:00:00.000Z'],

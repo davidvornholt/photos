@@ -36,11 +36,11 @@ const downloadHelp =
   'the originals carry the metadata, GPS position included, so downloads need --show-metadata';
 
 /** A link as photos prints it, with the address to send. */
-const describeLink = (link: SharedLink, withAssets = true) =>
+const describeLink = (link: SharedLink) =>
   Effect.gen(function* () {
     const origin = yield* linkOrigin;
     const now = yield* DateTime.now;
-    return summarizeLink(link, origin, now, withAssets);
+    return summarizeLink(link, origin, now, true);
   });
 
 // Immich hides downloads when the metadata is hidden, since the originals
@@ -85,9 +85,7 @@ const show = Command.make(
   'show',
   { link: idArgument('link', 'Link id') },
   ({ link }) =>
-    runImmich(validId(link), (id) =>
-      Effect.flatMap(getLink(id), (found) => describeLink(found)),
-    ),
+    runImmich(validId(link), (id) => Effect.flatMap(getLink(id), describeLink)),
 ).pipe(
   Command.withDescription(
     'Show a shared link: its address, the album or photos it shares, when it expires, and what it lets people do',
