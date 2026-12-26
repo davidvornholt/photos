@@ -54,7 +54,7 @@ export const stats = Command.make('stats', {}, () =>
         people: requestJson(
           { method: 'GET', path: '/people', query: { size: '1' } },
           PeopleCountsSchema,
-        ).pipe(Effect.map(({ total, hidden }) => ({ total, hidden }))),
+        ),
         memories: requestJson(
           { method: 'GET', path: '/memories/statistics' },
           MemoryCountSchema,

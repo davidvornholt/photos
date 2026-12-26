@@ -112,7 +112,6 @@ export const summarizeLink = (
     createdAt: link.createdAt,
   };
 };
-export type LinkSummary = ReturnType<typeof summarizeLink>;
 
 export const getLink = (id: string) =>
   requestJson({ method: 'GET', path: `/shared-links/${id}` }, SharedLinkSchema);
