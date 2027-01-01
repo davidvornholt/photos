@@ -19,9 +19,9 @@ import {
 } from './command-inputs.ts';
 import {
   getMemory,
-  MemoryWithAssetsSchema,
   memoryAndAssets,
   memorySummary,
+  MemoryWithAssetsSchema,
 } from './memory-assets.ts';
 import { add, create, remove, update } from './memory-change-commands.ts';
 import { runImmich } from './root.ts';
