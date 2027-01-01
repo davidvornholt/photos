@@ -22,8 +22,8 @@ import {
 } from './command-inputs.ts';
 import {
   getMemory,
-  MemoryWithAssetsSchema,
   memorySummary,
+  MemoryWithAssetsSchema,
   onTimeline,
 } from './memory-assets.ts';
 import { runImmich } from './root.ts';

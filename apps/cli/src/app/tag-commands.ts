@@ -5,12 +5,12 @@ import {
   findTag,
   isHexColor,
   summarizeTag,
+  taggedPhotosRequest,
   TaggedPhotosSchema,
   TagListSchema,
-  TagSchema,
-  taggedPhotosRequest,
   tagNameParts,
   tagsBelow,
+  TagSchema,
   UpsertedTagSchema,
 } from '../features/tags/tags.ts';
 import { BulkResultSchema, splitResults } from '../shared/bulk.ts';
